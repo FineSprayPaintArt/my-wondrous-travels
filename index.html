@@ -423,7 +423,8 @@
       transform: scale(1.03) translate3d(0, -8px, 0);
       z-index: 1;
     }
-    .artwork-image-container .view-layer img {
+    .artwork-image-container .view-layer img,
+    .artwork-image-container .view-layer video {
       max-height: 100%;
       max-width: 100%;
       width: auto;
@@ -502,7 +503,8 @@
                   border-color 0.3s ease, 
                   box-shadow 0.3s ease;
     }
-    .filmstrip-item img {
+    .filmstrip-item img,
+    .filmstrip-item video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -516,7 +518,8 @@
       box-shadow: 0 10px 24px rgba(0,0,0,0.85), 0 0 16px var(--glow-blue);
       z-index: 10;
     }
-    .filmstrip-item:hover img {
+    .filmstrip-item:hover img,
+    .filmstrip-item:hover video {
       filter: brightness(1.1);
     }
     .filmstrip-item.active-thumb {
@@ -524,7 +527,8 @@
       box-shadow: 0 0 18px 2px var(--glow-blue);
       transform: scale(1.06) rotate(0deg);
     }
-    .filmstrip-item.active-thumb img {
+    .filmstrip-item.active-thumb img,
+    .filmstrip-item.active-thumb video {
       filter: brightness(1);
     }
 
@@ -1488,7 +1492,7 @@
 
           <div class="artwork-image-container" id="harborCanvas">
             <div class="view-layer active">
-              <img src="hs 8.jpg" alt="Harbor Sentinel (WIP) Latest Pass">
+              <video src="final zoom 2.mp4" autoplay muted loop playsinline preload="auto"></video>
             </div>
             <div class="view-layer">
               <img src="hs 8.jpg" alt="Harbor Sentinel (WIP) Buffer">
@@ -1498,7 +1502,7 @@
           <div class="evolution-deck">
             <div class="evolution-header">
               <span>Studio Evolution Deck</span>
-              <span id="harborStageText" class="stage-indicator">Latest Pass (Pass 8)</span>
+              <span id="harborStageText" class="stage-indicator">Final Zoom Reel</span>
             </div>
             <div class="evolution-filmstrip" id="harborFilmstrip">
               <!-- Rendered via JS -->
@@ -1810,7 +1814,8 @@
       { src: "hs 5.jpg", label: "Pass 5" },
       { src: "hs 6.jpg", label: "Pass 6" },
       { src: "hs 7.jpg", label: "Pass 7" },
-      { src: "hs 8.jpg", label: "Latest Pass (Pass 8)" }
+      { src: "hs 8.jpg", label: "Pass 8" },
+      { src: "final zoom 2.mp4", label: "Final Zoom Reel", type: "video" }
     ];
 
     const primPhotos = [
@@ -1876,6 +1881,13 @@
       }
     ];
 
+    function renderMediaElement(stage) {
+      if (stage.type === "video") {
+        return `<video src="${stage.src}" autoplay muted loop playsinline preload="auto"></video>`;
+      }
+      return `<img src="${stage.src}" alt="${stage.label}">`;
+    }
+
     function centerThumbInStrip(targetThumb, filmstripContainer) {
       const stripRect = filmstripContainer.getBoundingClientRect();
       const thumbRect = targetThumb.getBoundingClientRect();
@@ -1896,9 +1908,7 @@
       const currentActive = canvasElement.querySelector('.view-layer.active');
       const incomingLayer = layers[0] === currentActive ? layers[1] : layers[0];
 
-      const incomingImg = incomingLayer.querySelector('img');
-      incomingImg.src = stageData.src;
-      incomingImg.alt = stageData.label;
+      incomingLayer.innerHTML = renderMediaElement(stageData);
 
       currentActive.classList.remove('active');
       currentActive.classList.add('outgoing');
@@ -1961,7 +1971,11 @@
           item.classList.add('active-thumb');
         }
 
-        item.innerHTML = `<img src="${stage.src}" alt="${stage.label}">`;
+        if (stage.type === "video") {
+          item.innerHTML = `<video src="${stage.src}" muted loop playsinline preload="metadata"></video>`;
+        } else {
+          item.innerHTML = `<img src="${stage.src}" alt="${stage.label}">`;
+        }
 
         item.addEventListener('mouseenter', () => {
           triggerQuickSlideTransition(canvas, labelText, photos[idx], item, filmstrip);
@@ -2068,7 +2082,7 @@
         filmstripId: 'harborFilmstrip',
         labelId: 'harborStageText',
         photos: harborPhotos,
-        initialIndex: 7
+        initialIndex: 8
       });
 
       setupController({
