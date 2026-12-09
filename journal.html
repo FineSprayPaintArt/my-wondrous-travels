@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Studio Journal | Tyrone Webb — Fine Spray Paint Art</title>
+    <meta name="description" content="Behind the scenes in Tyrone Webb's Fine Spray Paint Art studio: process reels, aerosol layering techniques, Banana Factory and Juxtahub residencies, and Finger Laced Crown.">
+    <link rel="canonical" href="https://finespraypaintart.github.io/my-wondrous-travels/journal.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Studio Journal | Tyrone Webb — Fine Spray Paint Art">
+    <meta property="og:description" content="Daily process reels, aerosol techniques, artist residencies, and Finger Laced Crown from Tyrone Webb's studio.">
+    <meta property="og:url" content="https://finespraypaintart.github.io/my-wondrous-travels/journal.html">
+    <meta property="og:image" content="https://finespraypaintart.github.io/my-wondrous-travels/FLC%201.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        :root {
+            --bg: #010103;
+            --panel-bg: rgba(14, 14, 18, 0.65);
+            --text: #eaeaf2;
+            --muted: #95959e;
+            --accent: #569cd6;
+            --glow: rgba(86, 156, 214, 0.4);
+            
+            --accent-blue: #569cd6;
+            --glow-blue: rgba(86, 156, 214, 0.7);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        /* Prevent layout jerk caused by scrollbars appearing/disappearing */
+        html {
+            overflow-y: scroll;
+            scrollbar-gutter: stable;
+        }
+
+        /* Completely remove vertical scrollbar during Focus Mode */
+        html.cinematic-locked,
+        body.cinematic-active {
+            overflow: hidden !important;
+            scrollbar-gutter: auto !important;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #0e0e12 0%, var(--bg) 70%);
+            color: var(--text);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.02),
+                rgba(255, 255, 255, 0.02) 1px,
+                transparent 1px,
+                transparent 4px
+            );
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        /* Cinematic Backdrop Media Container */
+        #cinematic-media-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        #cinematic-bg {
+            width: 100%;
+            height: 100%;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: brightness(0.75) contrast(1.1);
+            display: block;
+        }
+
+        #cinematic-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+            filter: brightness(0.7) contrast(1.15) saturate(1.1);
+            display: none;
+        }
+
+        /* Atmospheric Vignette Overlay */
+        #cinematic-media-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 35%, rgba(1, 1, 3, 0.85) 90%);
+            pointer-events: none;
+        }
+
+        #cinematic-media-container.mist-flash {
+            opacity: 0 !important;
+            filter: brightness(1.8) contrast(1.4) blur(10px);
+        }
+
+        body.cinematic-active #cinematic-media-container {
+            opacity: 1;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        /* Fade out timeline & header during cinematic mode */
+        body.cinematic-active .exhibitions-container,
+        body.cinematic-active footer {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        body.cinematic-active nav {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Hide spiral boxes completely when Focus Mode is open */
+        body.cinematic-active .spiral-cascade-container {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        /* Unified Floating Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            z-index: 100;
+            background: rgba(1, 1, 3, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: opacity 0.4s ease;
+        }
+        .brand-mark {
+            font-size: 1.02rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #fff;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: nowrap;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            opacity: 0.85;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active-nav { 
+            opacity: 1; 
+            color: var(--accent-blue);
+            text-shadow: 0 0 12px var(--glow-blue);
+        }
+        .nav-links a.nav-cta {
+            padding: 8px 16px;
+            border: 1px solid rgba(86, 156, 214, 0.55);
+            border-radius: 3px;
+            opacity: 1;
+            color: #fff;
+            background: rgba(86, 156, 214, 0.12);
+        }
+        .nav-links a.nav-cta:hover {
+            background: var(--accent-blue);
+            color: #000;
+            text-shadow: none;
+            box-shadow: 0 0 20px var(--glow-blue);
+        }
+
+        /* Container & Header */
+        .exhibitions-container {
+            max-width: 1200px;
+            margin: 140px auto 120px auto;
+            padding: 0 48px;
+            width: 100%;
+            flex: 1;
+            position: relative;
+            z-index: 10;
+            transition: opacity 0.4s ease;
+        }
+        .exhibitions-header {
+            margin-bottom: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 30px;
+        }
+        .exhibitions-header h1 {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+        .exhibitions-header p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Timeline Feed / Journal Grid */
+        .timeline-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .journal-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 28px;
+            margin-bottom: 34px;
+        }
+
+        .exhibit-card-wrapper {
+            position: relative;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Fixed Anchor Spiral Cascade */
+        .spiral-cascade-container {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .cascade-top-right {
+            top: -15px;
+            right: -15px;
+        }
+        .cascade-bottom-left {
+            bottom: -15px;
+            left: -15px;
+        }
+        .feature-spiral {
+            width: 320px;
+            height: 320px;
+            top: -45px;
+            right: -45px;
+        }
+
+        .cascade-layer {
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(86, 156, 214, 0.4);
+            background: linear-gradient(135deg, rgba(86, 156, 214, 0.16), transparent 75%);
+            box-shadow: 0 0 16px rgba(86, 156, 214, 0.4);
+            border-radius: 2px;
+            transform-origin: center center;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.5s ease,
+                        box-shadow 0.5s ease,
+                        border-color 0.5s ease;
+        }
+
+        .cascade-top-right .l1 {
+            transform: translate3d(0, 0, 0) scale(1) rotate(45deg);
+            opacity: 0.95;
+            z-index: 2;
+        }
+        .cascade-top-right .l2 {
+            transform: translate3d(12px, -9px, 0) scale(0.78) rotate(58deg);
+            opacity: 0.65;
+            z-index: 1;
+        }
+
+        .cascade-bottom-left .l1 {
+            transform: translate3d(0, 0, 0) scale(1) rotate(45deg);
+            background: linear-gradient(315deg, rgba(86, 156, 214, 0.16), transparent 75%);
+            opacity: 0.95;
+            z-index: 2;
+        }
+        .cascade-bottom-left .l2 {
+            transform: translate3d(-12px, 9px, 0) scale(0.78) rotate(32deg);
+            background: linear-gradient(315deg, rgba(86, 156, 214, 0.16), transparent 75%);
+            opacity: 0.65;
+            z-index: 1;
+        }
+
+        .exhibit-card-wrapper:hover .cascade-top-right .l1,
+        .exhibit-card-wrapper:hover .cascade-bottom-left .l1,
+        .reel-card:hover .cascade-top-right .l1,
+        .feature-banner:hover .cascade-top-right .l1 {
+            box-shadow: 0 0 24px var(--glow-blue);
+            border-color: rgba(86, 156, 214, 0.8);
+        }
+        .exhibit-card-wrapper:hover .cascade-top-right .l2,
+        .feature-banner:hover .cascade-top-right .l2 {
+            transform: translate3d(16px, -12px, 0) scale(0.82) rotate(60deg);
+            opacity: 0.85;
+            box-shadow: 0 0 20px var(--glow-blue);
+        }
+        .exhibit-card-wrapper:hover .cascade-bottom-left .l2 {
+            transform: translate3d(-16px, 12px, 0) scale(0.82) rotate(30deg);
+            opacity: 0.85;
+            box-shadow: 0 0 20px var(--glow-blue);
+        }
+
+        .exhibit-card {
+            background: var(--panel-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 4px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+        }
+        .exhibit-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 35px 6px var(--glow-blue);
+            transform: translateY(-2px);
+        }
+
+        .exhibit-year {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .exhibit-content h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .exhibit-content p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Keep inline card drawers hidden as data templates */
+        .exhibit-card-wrapper .scrapbook-drawer {
+            display: none !important;
+        }
+
+        /* Global Bottom-Locked Scrapbook Drawer */
+        #global-scrapbook-drawer {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            margin: 0;
+            width: min(1140px, 96vw);
+            height: 135px;
+            background: rgba(4, 4, 8, 0.92);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(86, 156, 214, 0.45);
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 -10px 50px rgba(0,0,0,0.95), 0 0 40px rgba(86, 156, 214, 0.2);
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+            z-index: 250;
+        }
+
+        #global-scrapbook-drawer.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        body.image-focus-active #global-scrapbook-drawer {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        .carousel-arrow {
+            flex: 0 0 34px;
+            height: 34px;
+            background: rgba(14, 14, 20, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            user-select: none;
+            z-index: 2;
+        }
+        .carousel-arrow:hover {
+            background: var(--accent-blue);
+            color: #000;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 20px var(--glow-blue);
+            transform: scale(1.08);
+        }
+
+        .carousel-track {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-behavior: smooth;
+            padding: 2px;
+            flex: 1 1 auto;
+            height: 100%;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-blue) rgba(255,255,255,0.05);
+        }
+        .carousel-track::-webkit-scrollbar {
+            height: 3px;
+        }
+        .carousel-track::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 2px;
+        }
+        .carousel-track::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 2px;
+        }
+
+        .iw-frosted-card {
+            flex: 0 0 135px;
+            height: 108px;
+            background: rgba(12, 12, 18, 0.75);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 4px;
+            padding: 6px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.7);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                        border-color 0.25s ease, 
+                        box-shadow 0.25s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .iw-frosted-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 16px 28px rgba(0,0,0,0.85), 0 0 18px var(--glow-blue);
+        }
+        .iw-frosted-thumb {
+            width: 100%;
+            height: 72px;
+            background: #030305;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .iw-frosted-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.85);
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+        .iw-frosted-card:hover .iw-frosted-thumb img {
+            filter: brightness(1.08);
+            transform: scale(1.04);
+        }
+        .iw-frosted-meta {
+            padding-top: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .iw-frosted-meta h4 {
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 85px;
+        }
+        .iw-frosted-meta span {
+            font-size: 0.55rem;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        /* Lightbox Focus View */
+        #hero-lightbox {
+            position: fixed;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.92);
+            max-width: 85vw;
+            max-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s cubic-bezier(0.19, 1, 0.22, 1), 
+                        transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        #hero-lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .lightbox-frame {
+            background: rgba(8, 8, 12, 0.75);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(86, 156, 214, 0.5);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.95), 0 0 60px 10px var(--glow-blue);
+            border-radius: 4px;
+            padding: 16px;
+            max-height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .lightbox-frame img {
+            max-height: 65vh;
+            max-width: 80vw;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 2px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.85);
+        }
+
+        .lightbox-caption {
+            margin-top: 14px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--glow-blue);
+            font-weight: 700;
+        }
+
+        /* Lightbox Cycle Arrows */
+        .lightbox-arrow {
+            position: fixed;
+            top: 45%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(14, 14, 20, 0.85);
+            border: 1px solid rgba(86, 156, 214, 0.6);
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 350;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+        body.image-focus-active .lightbox-arrow {
+            opacity: 0.85;
+            pointer-events: auto;
+        }
+        .lightbox-arrow:hover {
+            opacity: 1;
+            background: var(--accent-blue);
+            color: #000;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 30px var(--glow-blue);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .lightbox-prev {
+            left: calc(50% - min(42vw, 480px) - 70px);
+        }
+        .lightbox-next {
+            right: calc(50% - min(42vw, 480px) - 70px);
+        }
+
+        /* Back to Overview Button */
+        .back-to-cards {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(8, 8, 12, 0.85);
+            border: 1px solid var(--accent-blue);
+            color: #fff;
+            padding: 10px 24px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 350;
+            box-shadow: 0 0 25px var(--glow-blue);
+        }
+        .back-to-cards:hover {
+            background: var(--accent-blue);
+            color: #000;
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: 0 0 35px var(--glow-blue);
+        }
+        body.image-focus-active .back-to-cards {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Close Button Fixed */
+        .close-cinematic {
+            position: fixed;
+            top: 32px;
+            right: 48px;
+            background: var(--accent-blue);
+            color: #000;
+            padding: 12px 24px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            z-index: 400;
+            box-shadow: 0 0 25px var(--glow-blue);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .close-cinematic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px var(--glow-blue);
+        }
+        body.cinematic-active .close-cinematic {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Reel Cards */
+        .reel-card {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            position: relative;
+            overflow: visible;
+            aspect-ratio: 9/16;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+        .reel-card:hover,
+        .reel-card.is-playing {
+            border-color: var(--accent-blue);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.95), 0 0 40px 8px var(--glow-blue);
+            transform: translateY(-6px);
+        }
+        .reel-video-wrap {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            z-index: 2;
+            background: #050508;
+        }
+        .reel-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0.75;
+            transition: opacity 0.3s ease;
+        }
+        .reel-card:hover video,
+        .reel-card.is-playing video {
+            opacity: 1;
+        }
+        .reel-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(1,1,3,0.95) 0%, rgba(1,1,3,0) 100%);
+            pointer-events: none;
+            z-index: 3;
+        }
+        .reel-info h3 {
+            margin: 0 0 4px 0;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .reel-info p {
+            margin: 0;
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Feature Film Banner */
+        .feature-banner {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: visible;
+            margin-top: 36px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .feature-banner:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.95), 0 0 40px 8px var(--glow-blue);
+        }
+        .feature-copy {
+            position: relative;
+            z-index: 2;
+        }
+        .feature-copy span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+        .feature-banner:hover .feature-copy span {
+            color: var(--accent-blue);
+            text-shadow: 0 0 10px var(--glow-blue);
+        }
+        .feature-copy h2 {
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+        .feature-copy p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-trailer {
+            display: inline-block;
+            padding: 16px 32px;
+            background: #fff;
+            color: #000;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+        .btn-trailer:hover {
+            background: var(--accent-blue);
+            color: #000;
+            box-shadow: 0 0 25px 4px var(--glow-blue);
+            transform: translateY(-2px);
+        }
+        .feature-visual {
+            position: relative;
+            aspect-ratio: 16/9;
+            width: 100%;
+            background: linear-gradient(to bottom, rgba(3,3,5,0.3), rgba(3,3,5,0.6)), url('FLC 1.jpg') center/cover no-repeat;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.15);
+            overflow: hidden;
+            z-index: 2;
+            cursor: pointer;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+        .feature-visual:hover {
+            transform: scale(1.02);
+            border-color: var(--accent-blue);
+        }
+        .play-button {
+            width: 64px;
+            height: 64px;
+            background: rgba(86, 156, 214, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px var(--glow);
+            transition: all 0.3s ease;
+        }
+        .feature-visual:hover .play-button {
+            transform: scale(1.1);
+            background: var(--accent-blue);
+            box-shadow: 0 0 35px var(--glow-blue);
+        }
+        .play-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 16px solid #fff;
+            margin-left: 4px;
+        }
+
+        footer {
+            padding: 48px 40px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.76rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: #020204;
+            transition: opacity 0.4s ease;
+        }
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .footer-brand strong {
+            color: #eaeaf2;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+        }
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: #c2c2ce;
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        @media (max-width: 1100px) {
+            .journal-row {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 22px;
+            }
+            .feature-banner {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 36px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                padding: 16px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .brand-mark {
+                font-size: 0.95rem;
+                letter-spacing: 2px;
+            }
+            .nav-links {
+                width: 100%;
+                gap: 18px;
+                overflow-x: auto;
+                white-space: nowrap;
+                padding-bottom: 4px;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+            .nav-links::-webkit-scrollbar {
+                display: none;
+            }
+            .nav-links a {
+                font-size: 0.72rem;
+                letter-spacing: 1.5px;
+            }
+
+            .journal-container {
+                margin: 125px auto 48px auto;
+                padding: 0 20px;
+            }
+            .journal-header {
+                margin-bottom: 28px;
+            }
+            .journal-header h1 {
+                font-size: 1.9rem;
+            }
+            .journal-header p {
+                font-size: 0.8rem;
+                line-height: 1.4;
+            }
+
+            .journal-row {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+                margin-bottom: 16px;
+            }
+
+            .spiral-cascade-container {
+                width: 110px;
+                height: 110px;
+            }
+            .cascade-top-right {
+                top: -10px;
+                right: -10px;
+            }
+            .cascade-bottom-left {
+                bottom: -10px;
+                left: -10px;
+            }
+
+            .reel-info {
+                padding: 14px 12px;
+            }
+            .reel-info h3 {
+                font-size: 0.72rem;
+                letter-spacing: 1.2px;
+            }
+            .reel-info p {
+                font-size: 0.64rem;
+                line-height: 1.3;
+            }
+
+            .feature-banner {
+                padding: 24px 20px;
+                gap: 24px;
+                margin-top: 28px;
+            }
+            .feature-copy h2 {
+                font-size: 1.75rem;
+            }
+            .feature-copy p {
+                font-size: 0.84rem;
+                margin-bottom: 20px;
+            }
+            .btn-trailer {
+                width: 100%;
+                padding: 15px 20px;
+            }
+
+            footer {
+                padding: 36px 20px calc(36px + env(safe-area-inset-bottom, 0px)) 20px;
+                font-size: 0.72rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Unified Cinematic Media Layer -->
+    <div id="cinematic-media-container">
+        <div id="cinematic-bg"></div>
+    </div>
+
+    <!-- Global Viewport-Bottom Image Bar -->
+    <div id="global-scrapbook-drawer" onclick="event.stopPropagation()"></div>
+
+    <!-- Enlarged Lightbox View -->
+    <div id="hero-lightbox">
+        <div class="lightbox-arrow lightbox-prev" onclick="cycleLightbox(-1, event)">‹</div>
+        <div class="lightbox-frame" onclick="closeHeroLightbox(event)">
+            <img id="lightbox-img" src="" alt="Enlarged Focus View">
+        </div>
+        <div class="lightbox-arrow lightbox-next" onclick="cycleLightbox(1, event)">›</div>
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+    <div class="back-to-cards" onclick="closeHeroLightbox(event)">✕ Back to Overview</div>
+
+    <div class="close-cinematic" onclick="closeCinematicMode(event)">✕ Close Focus Mode</div>
+
+    <!-- MINIMALIST FLOATING HEADER -->
+    <nav>
+        <a href="index.html" class="brand-mark">My Wondrous Travels</a>
+        <div class="nav-links">
+            <a href="index.html">Collection</a>
+            <a href="about.html">About</a>
+            <a href="journal.html" class="active-nav">Studio Journal</a>
+            <a href="exhibitions.html">Exhibitions</a>
+            <a href="virtual-gallery.html">Virtual Gallery</a>
+            <a href="https://www.saatchiart.com/finespraypaintart" target="_blank" rel="noopener noreferrer" class="nav-cta">Buy Prints</a>
+        </div>
+    </nav>
+
+    <main class="exhibitions-container" style="max-width: 1440px; margin: 140px auto 60px auto; padding: 0 48px; width: 100%;">
+        <div class="journal-header">
+            <h1>Studio Journal</h1>
+            <p>Daily process, high-stakes techniques, and studio dispatches. Hover or tap any reel to play.</p>
+        </div>
+
+        <!-- Row 1: Reels 1 to 5 -->
+        <div class="journal-row">
+            <!-- Reel 1 -->
+            <div class="reel-card">
+                <div class="spiral-cascade-container cascade-top-right">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                    <div class="cascade-layer l3"></div>
+                    <div class="cascade-layer l4"></div>
+                </div>
+                <div class="reel-video-wrap">
+                    <video muted loop playsinline preload="metadata">
+                        <source src="IG Feed 1.mp4#t=1.0" type="video/mp4">
+                    </video>
+                    <div class="reel-info">
+                        <h3>01 // The Core</h3>
+                        <p>I spray it 'til you see it.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reel 2 -->
+            <div class="reel-card">
+                <div class="spiral-cascade-container cascade-bottom-left">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                    <div class="cascade-layer l3"></div>
+                    <div class="cascade-layer l4"></div>
+                </div>
+                <div class="reel-video-wrap">
+                    <video muted loop playsinline preload="metadata">
+                        <source src="IG Feed 2 Final.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="reel-info">
+                        <h3>02 // The Setup</h3>
+                        <p>Paint, tools, and the sock.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reel 3 -->
+            <div class="reel-card">
+                <div class="spiral-cascade-container cascade-top-right">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                    <div class="cascade-layer l3"></div>
+                    <div class="cascade-layer l4"></div>
+                </div>
+                <div class="reel-video-wrap">
+                    <video muted loop playsinline preload="metadata">
+                        <source src="IG Feed 3.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="reel-info">
+                        <h3>03 // The Process</h3>
+                        <p>Spray & wipe philosophy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reel 4 -->
+            <div class="reel-card">
+                <div class="spiral-cascade-container cascade-bottom-left">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                    <div class="cascade-layer l3"></div>
+                    <div class="cascade-layer l4"></div>
+                </div>
+                <div class="reel-video-wrap">
+                    <video muted loop playsinline preload="metadata">
+                        <source src="IG Feed 4.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="reel-info">
+                        <h3>04 // Risk vs. Reward</h3>
+                        <p>Infinite Worlds straight-edge technique.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reel 5 -->
+            <div class="reel-card">
+                <div class="spiral-cascade-container cascade-top-right">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                    <div class="cascade-layer l3"></div>
+                    <div class="cascade-layer l4"></div>
+                </div>
+                <div class="reel-video-wrap">
+                    <video muted loop playsinline preload="metadata">
+                        <source src="IG Feed 5.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="reel-info">
+                        <h3>05 // Less Is More</h3>
+                        <p>Atmospheric rings & spray effects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2: Reels 6 to 10 -->
+        <div class="journal-row">
+            <!-- Reel 6 -->
+            <div class="reel-card">
+                <div class="spiral-cascade-container cascade-bottom-left">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                    <div class="cascade-layer l3"></div>
+                    <div class="cascade-layer l4"></div>
+                </div>
+                <div class="reel-video-wrap">
+                    <video muted loop playsinline preload="metadata">
+                        <source src="IG Feed 6.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="reel-info">
+                        <h3>06 // Mistakes Made Right</h3>
+                        <p>Wet paint panic to happy accident.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reel 7 -->
+            <div class="reel-card">
+                <div class="spiral-cascade-container cascade-top-right">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                    <div class="cascade-layer l3"></div>
+                    <div class="cascade-layer l4"></div>
+                </div>
+                <div class="reel-video-wrap">
+                    <video muted loop playsinline preload="metadata">
+                        <source src="IG Feed 7.mp4#t=1.0" type="video/mp4">
+                    </video>
+                    <div class="reel-info">
+                        <h3>07 // Light Paints Everything</h3>
+                        <p>Atmospheric realism & reflections.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reel 8 -->
+            <div class="reel-card">
+                <div class="spiral-cascade-container cascade-bottom-left">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                    <div class="cascade-layer l3"></div>
+                    <div class="cascade-layer l4"></div>
+                </div>
+                <div class="reel-video-wrap">
+                    <video muted loop playsinline preload="metadata">
+                        <source src="IG Feed 8.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="reel-info">
+                        <h3>08 // Know Your Paint</h3>
+                        <p>Matte vs. gloss dabbing & light reveal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reel 9 -->
+            <div class="reel-card">
+                <div class="spiral-cascade-container cascade-top-right">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                    <div class="cascade-layer l3"></div>
+                    <div class="cascade-layer l4"></div>
+                </div>
+                <div class="reel-video-wrap">
+                    <video muted loop playsinline preload="metadata">
+                        <source src="IG Feed 9.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="reel-info">
+                        <h3>09 // Build Your World</h3>
+                        <p>Trash bag texture & moon lift.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reel 10 -->
+            <div class="reel-card">
+                <div class="spiral-cascade-container cascade-bottom-left">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                    <div class="cascade-layer l3"></div>
+                    <div class="cascade-layer l4"></div>
+                </div>
+                <div class="reel-video-wrap">
+                    <video muted loop playsinline preload="metadata">
+                        <source src="IG Feed 10.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="reel-info">
+                        <h3>10 // Spray Effects</h3>
+                        <p>Use your fingers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-feed">
+            <!-- Juxtahub, Resident Artist Section -->
+            <div class="exhibit-card-wrapper reveal-item" data-bg="jux 1.jpg">
+                <div class="spiral-cascade-container cascade-top-right">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                </div>
+                <div class="exhibit-card" onclick="openCinematicMode(this)">
+                    <div class="exhibit-year">Residency</div>
+                    <div class="exhibit-content">
+                        <h3>Juxtahub, Resident Artist</h3>
+                        <p>Click to open residency photo gallery (9 plates) →</p>
+                    </div>
+                </div>
+                <div class="scrapbook-drawer">
+                    <div class="carousel-arrow" onclick="scrollCarousel(this, -1)">‹</div>
+                    <div class="carousel-track">
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('jux 1.jpg', 'Juxtahub Resident Artist • Plate 01', this)">
+                            <div class="iw-frosted-thumb"><img src="jux 1.jpg" alt="Juxtahub 1"></div>
+                            <div class="iw-frosted-meta"><h4>Juxtahub 1</h4><span>01</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('jux 2.jpg', 'Juxtahub Resident Artist • Plate 02', this)">
+                            <div class="iw-frosted-thumb"><img src="jux 2.jpg" alt="Juxtahub 2"></div>
+                            <div class="iw-frosted-meta"><h4>Juxtahub 2</h4><span>02</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('jux 3.jpg', 'Juxtahub Resident Artist • Plate 03', this)">
+                            <div class="iw-frosted-thumb"><img src="jux 3.jpg" alt="Juxtahub 3"></div>
+                            <div class="iw-frosted-meta"><h4>Juxtahub 3</h4><span>03</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('jux 4.JPG', 'Juxtahub Resident Artist • Plate 04', this)">
+                            <div class="iw-frosted-thumb"><img src="jux 4.JPG" alt="Juxtahub 4"></div>
+                            <div class="iw-frosted-meta"><h4>Juxtahub 4</h4><span>04</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('jux 5.jpg', 'Juxtahub Resident Artist • Plate 05', this)">
+                            <div class="iw-frosted-thumb"><img src="jux 5.jpg" alt="Juxtahub 5"></div>
+                            <div class="iw-frosted-meta"><h4>Juxtahub 5</h4><span>05</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('jux 6.jpg', 'Juxtahub Resident Artist • Plate 06', this)">
+                            <div class="iw-frosted-thumb"><img src="jux 6.jpg" alt="Juxtahub 6"></div>
+                            <div class="iw-frosted-meta"><h4>Juxtahub 6</h4><span>06</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('jux 7.jpg', 'Juxtahub Resident Artist • Plate 07', this)">
+                            <div class="iw-frosted-thumb"><img src="jux 7.jpg" alt="Juxtahub 7"></div>
+                            <div class="iw-frosted-meta"><h4>Juxtahub 7</h4><span>07</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('jux 8.jpg', 'Juxtahub Resident Artist • Plate 08', this)">
+                            <div class="iw-frosted-thumb"><img src="jux 8.jpg" alt="Juxtahub 8"></div>
+                            <div class="iw-frosted-meta"><h4>Juxtahub 8</h4><span>08</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('jux 9.jpg', 'Juxtahub Resident Artist • Plate 09', this)">
+                            <div class="iw-frosted-thumb"><img src="jux 9.jpg" alt="Juxtahub 9"></div>
+                            <div class="iw-frosted-meta"><h4>Juxtahub 9</h4><span>09</span></div>
+                        </div>
+                    </div>
+                    <div class="carousel-arrow" onclick="scrollCarousel(this, 1)">›</div>
+                </div>
+            </div>
+
+            <!-- Banana Factory, Resident Artist Section -->
+            <div class="exhibit-card-wrapper reveal-item" data-bg="bf 1.jpg">
+                <div class="spiral-cascade-container cascade-bottom-left">
+                    <div class="cascade-layer l1"></div>
+                    <div class="cascade-layer l2"></div>
+                </div>
+                <div class="exhibit-card" onclick="openCinematicMode(this)">
+                    <div class="exhibit-year">Residency</div>
+                    <div class="exhibit-content">
+                        <h3>Banana Factory, Resident Artist</h3>
+                        <p>Click to open residency photo gallery (7 plates) →</p>
+                    </div>
+                </div>
+                <div class="scrapbook-drawer">
+                    <div class="carousel-arrow" onclick="scrollCarousel(this, -1)">‹</div>
+                    <div class="carousel-track">
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('bf 1.jpg', 'Banana Factory Resident Artist • Plate 01', this)">
+                            <div class="iw-frosted-thumb"><img src="bf 1.jpg" alt="Banana Factory 1"></div>
+                            <div class="iw-frosted-meta"><h4>Banana Factory 1</h4><span>01</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('bf 2.jpg', 'Banana Factory Resident Artist • Plate 02', this)">
+                            <div class="iw-frosted-thumb"><img src="bf 2.jpg" alt="Banana Factory 2"></div>
+                            <div class="iw-frosted-meta"><h4>Banana Factory 2</h4><span>02</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('bf 3.jpg', 'Banana Factory Resident Artist • Plate 03', this)">
+                            <div class="iw-frosted-thumb"><img src="bf 3.jpg" alt="Banana Factory 3"></div>
+                            <div class="iw-frosted-meta"><h4>Banana Factory 3</h4><span>03</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('bf 4.jpg', 'Banana Factory Resident Artist • Plate 04', this)">
+                            <div class="iw-frosted-thumb"><img src="bf 4.jpg" alt="Banana Factory 4"></div>
+                            <div class="iw-frosted-meta"><h4>Banana Factory 4</h4><span>04</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('bf 5.jpg', 'Banana Factory Resident Artist • Plate 05', this)">
+                            <div class="iw-frosted-thumb"><img src="bf 5.jpg" alt="Banana Factory 5"></div>
+                            <div class="iw-frosted-meta"><h4>Banana Factory 5</h4><span>05</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('bf 6.jpg', 'Banana Factory Resident Artist • Plate 06', this)">
+                            <div class="iw-frosted-thumb"><img src="bf 6.jpg" alt="Banana Factory 6"></div>
+                            <div class="iw-frosted-meta"><h4>Banana Factory 6</h4><span>06</span></div>
+                        </div>
+                        <div class="iw-frosted-card" onclick="openHeroLightbox('bf 7.jpg', 'Banana Factory Resident Artist • Plate 07', this)">
+                            <div class="iw-frosted-thumb"><img src="bf 7.jpg" alt="Banana Factory 7"></div>
+                            <div class="iw-frosted-meta"><h4>Banana Factory 7</h4><span>07</span></div>
+                        </div>
+                    </div>
+                    <div class="carousel-arrow" onclick="scrollCarousel(this, 1)">›</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Film Production Spotlight -->
+        <div class="feature-banner">
+            <div class="spiral-cascade-container cascade-top-right feature-spiral">
+                <div class="cascade-layer l1"></div>
+                <div class="cascade-layer l2"></div>
+                <div class="cascade-layer l3"></div>
+                <div class="cascade-layer l4"></div>
+            </div>
+
+            <div class="feature-copy">
+                <span>Feature Film Production</span>
+                <h2>Finger Laced Crown</h2>
+                <p>Exploring 14 years of Fine Spray Paint Art, early tokenized digital art, and navigating the high-wire act of feature film production.</p>
+                <a href="https://youtu.be/-cBZcOsQSD8" target="_blank" rel="noopener noreferrer" class="btn-trailer">Watch Official Trailer</a>
+            </div>
+            <a href="https://youtu.be/-cBZcOsQSD8" target="_blank" rel="noopener noreferrer" class="feature-visual" aria-label="Watch Finger Laced Crown Official Trailer">
+                <div class="play-button"></div>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-brand">
+            <strong>Tyrone Webb • Fine Spray Paint Art</strong>
+            <span>My Wondrous Travels • 100% Aerosol Mist · No Brushes</span>
+        </div>
+        <div class="footer-links">
+            <a href="https://www.saatchiart.com/finespraypaintart" target="_blank" rel="noopener noreferrer">Buy Prints</a>
+            <a href="https://www.instagram.com/fine_spray_paint_art/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="mailto:finespraypaintart@gmail.com">Email Studio</a>
+            <a href="about.html">About</a>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        const mediaContainer = document.getElementById('cinematic-media-container');
+        const cinematicBg = document.getElementById('cinematic-bg');
+        const globalDrawer = document.getElementById('global-scrapbook-drawer');
+        const heroLightbox = document.getElementById('hero-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        let savedScrollY = 0;
+        let activeGalleryCards = [];
+        let currentLightboxIndex = 0;
+
+        function scrollCarousel(buttonElement, direction) {
+            const container = buttonElement.closest('#global-scrapbook-drawer') || buttonElement.closest('.scrapbook-drawer');
+            const track = container.querySelector('.carousel-track');
+            const scrollDistance = 220;
+            track.scrollBy({ left: direction * scrollDistance, behavior: 'smooth' });
+        }
+
+        function openHeroLightbox(src, caption, cardElement) {
+            lightboxImg.src = src;
+            lightboxCaption.textContent = caption || '';
+            heroLightbox.classList.add('active');
+            document.body.classList.add('image-focus-active');
+
+            if (cardElement) {
+                const drawer = cardElement.closest('#global-scrapbook-drawer');
+                if (drawer) {
+                    activeGalleryCards = Array.from(drawer.querySelectorAll('.iw-frosted-card'));
+                    currentLightboxIndex = activeGalleryCards.indexOf(cardElement);
+                }
+            }
+        }
+
+        function cycleLightbox(direction, event) {
+            if (event) event.stopPropagation();
+            if (!activeGalleryCards.length) return;
+
+            currentLightboxIndex = (currentLightboxIndex + direction + activeGalleryCards.length) % activeGalleryCards.length;
+            const targetCard = activeGalleryCards[currentLightboxIndex];
+            
+            const onclickAttr = targetCard.getAttribute('onclick');
+            const match = onclickAttr.match(/openHeroLightbox\('(.*?)',\s*'(.*?)'/);
+            if (match) {
+                lightboxImg.src = match[1];
+                lightboxCaption.textContent = match[2];
+            }
+        }
+
+        function closeHeroLightbox(event) {
+            if (event) event.stopPropagation();
+            heroLightbox.classList.remove('active');
+            document.body.classList.remove('image-focus-active');
+        }
+
+        function openCinematicMode(cardElement) {
+            const wrapper = cardElement.closest('.exhibit-card-wrapper');
+            const customBg = wrapper.getAttribute('data-bg');
+            const cardDrawer = wrapper.querySelector('.scrapbook-drawer');
+
+            if (!customBg) return;
+
+            const isOpen = wrapper.classList.contains('cinematic-open');
+
+            document.querySelectorAll('.exhibit-card-wrapper').forEach(item => {
+                item.classList.remove('cinematic-open');
+            });
+            document.body.classList.remove('cinematic-active');
+            document.documentElement.classList.remove('cinematic-locked');
+            globalDrawer.classList.remove('active');
+            closeHeroLightbox();
+
+            if (!isOpen) {
+                savedScrollY = window.scrollY;
+                mediaContainer.classList.add('mist-flash');
+
+                setTimeout(() => {
+                    cinematicBg.style.backgroundImage = `url('${customBg}')`;
+
+                    if (cardDrawer) {
+                        globalDrawer.innerHTML = cardDrawer.innerHTML;
+                        globalDrawer.classList.add('active');
+                    } else {
+                        globalDrawer.innerHTML = '';
+                        globalDrawer.classList.remove('active');
+                    }
+
+                    mediaContainer.classList.remove('mist-flash');
+                    wrapper.classList.add('cinematic-open');
+                    document.body.classList.add('cinematic-active');
+                    document.documentElement.classList.add('cinematic-locked');
+                }, 180);
+            }
+        }
+
+        function closeCinematicMode(event) {
+            if (event) event.stopPropagation();
+            closeHeroLightbox();
+            globalDrawer.classList.remove('active');
+            document.body.classList.remove('cinematic-active');
+            document.documentElement.classList.remove('cinematic-locked');
+            document.querySelectorAll('.exhibit-card-wrapper').forEach(item => {
+                item.classList.remove('cinematic-open');
+            });
+            mediaContainer.classList.remove('mist-flash');
+            window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+        }
+
+        mediaContainer.addEventListener('click', (e) => {
+            if (document.body.classList.contains('image-focus-active')) {
+                closeHeroLightbox(e);
+            } else {
+                closeCinematicMode(e);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!document.body.classList.contains('cinematic-active')) return;
+            if (e.key === 'Escape') {
+                if (document.body.classList.contains('image-focus-active')) {
+                    closeHeroLightbox();
+                } else {
+                    closeCinematicMode();
+                }
+            } else if (document.body.classList.contains('image-focus-active')) {
+                if (e.key === 'ArrowLeft') cycleLightbox(-1);
+                if (e.key === 'ArrowRight') cycleLightbox(1);
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('.reel-card').forEach(card => {
+                const video = card.querySelector('video');
+
+                card.addEventListener('mouseenter', () => {
+                    if (window.matchMedia('(hover: hover)').matches) {
+                        video.play().catch(() => {});
+                    }
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    if (window.matchMedia('(hover: hover)').matches) {
+                        video.pause();
+                        video.currentTime = 0;
+                        card.classList.remove('is-playing');
+                    }
+                });
+
+                card.addEventListener('click', () => {
+                    const isPaused = video.paused;
+
+                    document.querySelectorAll('.reel-card').forEach(otherCard => {
+                        const otherVideo = otherCard.querySelector('video');
+                        if (otherCard !== card && !otherVideo.paused) {
+                            otherVideo.pause();
+                            otherCard.classList.remove('is-playing');
+                        }
+                    });
+
+                    if (isPaused) {
+                        video.play().catch(() => {});
+                        card.classList.add('is-playing');
+                    } else {
+                        video.pause();
+                        card.classList.remove('is-playing');
+                    }
+                });
+            });
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-item').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

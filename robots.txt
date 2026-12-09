@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://finespraypaintart.github.io/my-wondrous-travels/sitemap.xml
